@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HyperTune - Oracle Tuning Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="logo">
+                <h2>🚀 HyperTune</h2>
+                <p>Oracle Tuning Solutions</p>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active"><a href="/">Dashboard</a></li>
+                    <li><a href="/ai-tuning">AI Tuning Lab</a></li>
+                    <li><a href="#drcp">Connection (DRCP)</a></li>
+                    <li><a href="#sql">Top SQL</a></li>
+                    <li><a href="#locks">Blocking Sessions</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header glass-panel">
+                <h1>Overview Dashboard</h1>
+                <div class="header-status">
+                    <span class="status-indicator"></span>
+                    <p>Database Connected (Mock)</p>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                <!-- Summary Cards -->
+                <div class="card glass-panel summary-card">
+                    <h3>DB Time</h3>
+                    <p class="value" id="val-dbtime">--</p>
+                    <p class="subtitle">ms</p>
+                </div>
+                <div class="card glass-panel summary-card">
+                    <h3>Active Sessions</h3>
+                    <p class="value" id="val-sessions">--</p>
+                    <p class="subtitle">sessions</p>
+                </div>
+                <div class="card glass-panel summary-card">
+                    <h3>DRCP Usage</h3>
+                    <p class="value" id="val-drcp">--</p>
+                    <p class="subtitle">pool utilization</p>
+                </div>
+                <div class="card glass-panel summary-card alert-card">
+                    <h3>Alerts</h3>
+                    <p class="value" id="val-alerts">--</p>
+                    <p class="subtitle">needs attention</p>
+                </div>
+
+                <!-- DRCP Status Panel -->
+                <section id="drcp" class="card glass-panel wide-card">
+                    <h2>Connection Optimization (DRCP)</h2>
+                    <div class="drcp-stats">
+                        <div class="stat-circle">
+                            <span id="drcp-active">--</span>
+                            <small>Active</small>
+                        </div>
+                        <div class="stat-circle">
+                            <span id="drcp-idle">--</span>
+                            <small>Idle</small>
+                        </div>
+                        <div class="stat-circle">
+                            <span id="drcp-wait">--</span>
+                            <small>Waiters</small>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Top SQL Panel -->
+                <section id="sql" class="card glass-panel wide-card">
+                    <h2>SQL Tuning (Top CPU/Wait)</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>SQL ID</th>
+                                <th>CPU Time</th>
+                                <th>Executions</th>
+                                <th>Issue / Recommendation</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sql-tbody">
+                            <!-- Dynamic Rows -->
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Locks Panel -->
+                <section id="locks" class="card glass-panel wide-card">
+                    <h2>Diagnostics: Blocking Sessions</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>SID</th>
+                                <th>Blocking SID</th>
+                                <th>Wait Event</th>
+                                <th>Wait Time (s)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="locks-tbody">
+                            <!-- Dynamic Rows -->
+                        </tbody>
+                    </table>
+                </section>
+            </div>
+        </main>
+    </div>
+    
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
