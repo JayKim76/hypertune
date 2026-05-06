@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - HyperTune</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+    <style>
+        .settings-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 600px;
+            margin-top: 20px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .form-group label {
+            font-weight: 600;
+            color: var(--text-dim);
+        }
+        .form-group input {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-family: inherit;
+        }
+        .btn-save {
+            padding: 15px;
+            border-radius: 8px;
+            border: none;
+            background: var(--accent-gradient);
+            color: white;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .btn-save:hover {
+            transform: translateY(-2px);
+        }
+        .status-msg {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .status-success { background: rgba(0, 255, 100, 0.1); color: #00ff64; border: 1px solid rgba(0, 255, 100, 0.2); }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="logo">
+                <h2>🚀 HyperTune</h2>
+                <p>Oracle Tuning Solutions</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="/">Dashboard</a></li>
+                    <li><a href="/ai-tuning">AI Tuning Lab</a></li>
+                    <li class="active"><a href="/settings">Connection Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header glass-panel">
+                <h1>Connection Settings</h1>
+                <div class="header-status">
+                    <span class="status-indicator {{ 'active' if not config.is_mock else '' }}"></span>
+                    <p>{{ 'Database Connected' if not config.is_mock else 'Mock Mode' }}</p>
+                </div>
+            </header>
+
+            <div class="content-body">
+                {% if success %}
+                <div class="status-msg status-success">
+                    설정이 성공적으로 저장되었습니다. 이제 실제 데이터를 사용합니다.
+                </div>
+                {% endif %}
+
+                <section class="card glass-panel wide-card">
+                    <h2>Database Connection Info</h2>
+                    <p>실제 Oracle 데이터베이스에 접속하기 위한 정보를 입력하세요.</p>
+                    
+                    <form action="/settings" method="POST" class="settings-form">
+                        <div class="form-group">
+                            <label>Host</label>
+                            <input type="text" name="host" value="{{ config.host }}" placeholder="e.g. localhost or 192.168.1.10">
+                        </div>
+                        <div class="form-group">
+                            <label>Port</label>
+                            <input type="text" name="port" value="{{ config.port }}" placeholder="1521">
+                        </div>
+                        <div class="form-group">
+                            <label>Service Name (SID)</label>
+                            <input type="text" name="service_name" value="{{ config.service_name }}" placeholder="e.g. orcl, XE">
+                        </div>
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input type="text" name="user" value="{{ config.user }}" placeholder="system">
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" name="password" value="{{ config.password }}" placeholder="••••••••">
+                        </div>
+                        <button type="submit" class="btn-save">저장 및 연결</button>
+                    </form>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

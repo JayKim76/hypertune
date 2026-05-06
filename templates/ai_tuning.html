@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HyperTune - AI Tuning Lab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='ai_tuning.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="logo">
+                <h2>🚀 HyperTune</h2>
+                <p>Oracle Tuning Solutions</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="/">Dashboard</a></li>
+                    <li class="active"><a href="/ai-tuning">AI Tuning Lab</a></li>
+                    <li><a href="/settings">Connection Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header glass-panel">
+                <h1>AI Tuning Lab</h1>
+                <div class="header-status">
+                    <span class="status-indicator"></span>
+                    <p>AI Engine Ready</p>
+                </div>
+            </header>
+
+            <div class="tuning-container">
+                <!-- Left: Query List -->
+                <section class="query-list-section glass-panel">
+                    <h2>Needs Tuning</h2>
+                    <p class="subtitle">오라클 튜닝 가이드 기준 최적화 대상 쿼리</p>
+                    <div id="query-list-container" class="query-list">
+                        <!-- Loaded via JS -->
+                    </div>
+                </section>
+
+                <!-- Right: AI Workspace -->
+                <section class="ai-workspace-section glass-panel">
+                    <div id="workspace-idle" class="workspace-idle active">
+                        <div class="idle-icon">🤖</div>
+                        <h3>좌측에서 쿼리를 선택하면 AI가 분석을 시작합니다.</h3>
+                    </div>
+
+                    <div id="workspace-analyzing" class="workspace-analyzing hidden">
+                        <div class="spinner"></div>
+                        <h3>AI가 최적화 방안을 다각도로 모색 중입니다...</h3>
+                        <p>Execution Plan 분석, Index 스캔 스텝 최적화 검토, SQL Rewrite 시도...</p>
+                    </div>
+
+                    <div id="workspace-results" class="workspace-results hidden">
+                        <div class="results-header">
+                            <h2>✨ AI Tuning Suggestions</h2>
+                            <p id="target-sql-id" class="badge">SQL ID: --</p>
+                        </div>
+                        <div class="original-sql-container">
+                            <div class="original-sql-header">
+                                <h4>Original SQL</h4>
+                                <span class="cost-badge current-cost">Current Cost: <strong id="val-current-cost">--</strong></span>
+                            </div>
+                            <pre><code id="original-sql-text"></code></pre>
+                        </div>
+                        <div class="cards-grid" id="suggestion-cards-container">
+                            <!-- Cards Loaded via JS -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    
+    <script src="{{ url_for('static', filename='ai_tuning.js') }}"></script>
+</body>
+</html>
